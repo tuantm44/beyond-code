@@ -1,0 +1,489 @@
+{
+  "runId": "2026-12-01T08-44-46-457Z",
+  "summary": {
+    "status": "PASS",
+    "stopReason": "PASS",
+    "source": "demo\\students.sample.json",
+    "classSize": 30,
+    "roundsUsed": 2,
+    "maxRounds": 3,
+    "maxRetries": 2,
+    "durationMs": 16,
+    "finishedAt": "2026-12-01T08:44:46.475Z",
+    "skills": [
+      {
+        "name": "student-data-schema",
+        "version": "2.0.0",
+        "hash": "5c5bdc0b23"
+      },
+      {
+        "name": "student-grading-rules",
+        "version": "2.0.0",
+        "hash": "579eed5767"
+      }
+    ],
+    "totals": {
+      "input": 17,
+      "students": 12,
+      "rejected": 5
+    },
+    "rejected": [
+      {
+        "sourceIndex": 10,
+        "id": "SV011",
+        "name": "Đỗ Văn Khoa",
+        "reason": "MARKS_NOT_NUMBER",
+        "field": "marks"
+      },
+      {
+        "sourceIndex": 11,
+        "id": "SV012",
+        "name": "Trịnh Văn Long",
+        "reason": "MISSING_MARKS",
+        "field": "marks"
+      },
+      {
+        "sourceIndex": 12,
+        "id": "SV013!",
+        "name": "Phan Thị Mai",
+        "reason": "INVALID_ID",
+        "field": "id"
+      },
+      {
+        "sourceIndex": 15,
+        "id": "SV016",
+        "name": "Alert(1)",
+        "reason": "INVALID_NAME",
+        "field": "name"
+      },
+      {
+        "sourceIndex": 2,
+        "id": "SV003",
+        "name": "Lê Hoàng Cường",
+        "reason": "DUPLICATE_ID",
+        "field": "id"
+      }
+    ],
+    "history": [
+      {
+        "round": 1,
+        "status": "FAIL",
+        "mode": "strict",
+        "skills": [
+          "student-data-schema@2.0.0",
+          "student-grading-rules@2.0.0"
+        ],
+        "students": 17,
+        "rejected": 0,
+        "repairs": [],
+        "checks": [
+          {
+            "name": "NON_EMPTY_LIST",
+            "pass": true
+          },
+          {
+            "name": "CLASS_CAPACITY",
+            "pass": true
+          },
+          {
+            "name": "SCHEMA_FIELDS",
+            "pass": true
+          },
+          {
+            "name": "IDENTITY_FIELDS",
+            "pass": false
+          },
+          {
+            "name": "UNIQUE_ID",
+            "pass": false
+          },
+          {
+            "name": "MARKS_RANGE",
+            "pass": false
+          },
+          {
+            "name": "RANKING_VALID",
+            "pass": true
+          },
+          {
+            "name": "POSITION_ORDER",
+            "pass": true,
+            "detail": "skipped due to base data errors"
+          }
+        ],
+        "errorCount": 6,
+        "errorsByCode": {
+          "INVALID_NAME": 1,
+          "INVALID_ID": 1,
+          "DUPLICATE_ID": 1,
+          "MARKS_OUT_OF_RANGE": 1,
+          "MARKS_NOT_NUMBER": 1,
+          "MISSING_MARKS": 1
+        },
+        "errors": [
+          {
+            "code": "INVALID_NAME",
+            "index": 3,
+            "id": "SV016",
+            "field": "name",
+            "message": "name \"Alert(1)\" is invalid or not normalized",
+            "value": "Alert(1)",
+            "recoverable": true
+          },
+          {
+            "code": "INVALID_ID",
+            "index": 9,
+            "id": "SV013!",
+            "field": "id",
+            "message": "id \"SV013!\" does not match ^[A-Z0-9_-]{3,16}$",
+            "value": "SV013!",
+            "recoverable": true
+          },
+          {
+            "code": "DUPLICATE_ID",
+            "index": null,
+            "indexes": [
+              8,
+              10
+            ],
+            "id": "SV003",
+            "field": "id",
+            "message": "id \"SV003\" is duplicated 2 times",
+            "recoverable": true
+          },
+          {
+            "code": "MARKS_OUT_OF_RANGE",
+            "index": 0,
+            "id": "SV008",
+            "field": "marks",
+            "message": "marks 11.5 is outside [0, 10]",
+            "value": 11.5,
+            "recoverable": true
+          },
+          {
+            "code": "MARKS_NOT_NUMBER",
+            "index": 15,
+            "id": "SV011",
+            "field": "marks",
+            "message": "marks \"abc\" is not a valid number",
+            "value": "abc",
+            "recoverable": true
+          },
+          {
+            "code": "MISSING_MARKS",
+            "index": 16,
+            "id": "SV012",
+            "field": "marks",
+            "message": "Missing student marks",
+            "recoverable": true
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "status": "PASS",
+        "mode": "strict",
+        "skills": [
+          "student-data-schema@2.0.0",
+          "student-grading-rules@2.0.0"
+        ],
+        "students": 12,
+        "rejected": 5,
+        "repairs": [
+          "REJECT #10 (SV011) vì MARKS_NOT_NUMBER:marks",
+          "REJECT #11 (SV012) vì MISSING_MARKS:marks",
+          "REJECT #12 (SV013!) vì INVALID_ID:id",
+          "REJECT #15 (SV016) vì INVALID_NAME:name",
+          "CLAMP #7 (SV008) marks: 11.5 -> 10",
+          "REJECT #2 (SV003) vì DUPLICATE_ID:id"
+        ],
+        "checks": [
+          {
+            "name": "NON_EMPTY_LIST",
+            "pass": true
+          },
+          {
+            "name": "CLASS_CAPACITY",
+            "pass": true
+          },
+          {
+            "name": "SCHEMA_FIELDS",
+            "pass": true
+          },
+          {
+            "name": "IDENTITY_FIELDS",
+            "pass": true
+          },
+          {
+            "name": "UNIQUE_ID",
+            "pass": true
+          },
+          {
+            "name": "MARKS_RANGE",
+            "pass": true
+          },
+          {
+            "name": "RANKING_VALID",
+            "pass": true
+          },
+          {
+            "name": "POSITION_ORDER",
+            "pass": true
+          }
+        ],
+        "errorCount": 0,
+        "errorsByCode": {},
+        "errors": []
+      }
+    ],
+    "outputs": {
+      "ranked": "C:\\Users\\buith\\Documents\\workshop\\output\\students.ranked.json",
+      "publicData": "C:\\Users\\buith\\Documents\\workshop\\public\\data\\students.json",
+      "rules": "C:\\Users\\buith\\Documents\\workshop\\public\\data\\rules.json",
+      "report": "C:\\Users\\buith\\Documents\\workshop\\public\\data\\report.json"
+    },
+    "traceFiles": null
+  },
+  "events": [
+    {
+      "ts": "2026-12-01T08:44:46.464Z",
+      "level": "INFO",
+      "tag": "HARNESS",
+      "message": "Bắt đầu | nguồn=demo\\students.sample.json | bản ghi=17 | MAX_RETRIES=2"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.464Z",
+      "level": "INFO",
+      "tag": "SKILL",
+      "message": "Nạp student-data-schema@2.0.0 (#5c5bdc0b23)"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.464Z",
+      "level": "INFO",
+      "tag": "SKILL",
+      "message": "Nạp student-grading-rules@2.0.0 (#579eed5767)"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.464Z",
+      "level": "INFO",
+      "tag": "ROUND 1/3",
+      "message": "Agent chạy lần đầu"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.469Z",
+      "level": "INFO",
+      "tag": "ROUND 1/3",
+      "message": "Skills dùng: student-data-schema, student-grading-rules | mode=strict"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.470Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • [student-data-schema] Chuẩn hóa 17 bản ghi"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.470Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • [student-grading-rules] Xếp hạng bằng Merge Sort (strict)"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.470Z",
+      "level": "INFO",
+      "tag": "ROUND 1/3",
+      "message": "Agent trả 17 SV hợp lệ, 0 bị loại"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.474Z",
+      "level": "FAIL",
+      "tag": "ROUND 1/3",
+      "message": "Hard validation FAIL | 6 lỗi {\"INVALID_NAME\":1,\"INVALID_ID\":1,\"DUPLICATE_ID\":1,\"MARKS_OUT_OF_RANGE\":1,\"MARKS_NOT_NUMBER\":1,\"MISSING_MARKS\":1}"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.474Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • NON_EMPTY_LIST:✔ CLASS_CAPACITY:✔ SCHEMA_FIELDS:✔ IDENTITY_FIELDS:✘ UNIQUE_ID:✘ MARKS_RANGE:✘ RANKING_VALID:✔ POSITION_ORDER:✔"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.474Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • INVALID_NAME [SV016] name \"Alert(1)\" is invalid or not normalized"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.474Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • INVALID_ID [SV013!] id \"SV013!\" does not match ^[A-Z0-9_-]{3,16}$"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.474Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • DUPLICATE_ID [SV003] id \"SV003\" is duplicated 2 times"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.474Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • MARKS_OUT_OF_RANGE [SV008] marks 11.5 is outside [0, 10]"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.474Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • MARKS_NOT_NUMBER [SV011] marks \"abc\" is not a valid number"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.474Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • MISSING_MARKS [SV012] Missing student marks"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.474Z",
+      "level": "INFO",
+      "tag": "ROUND 2/3",
+      "message": "Agent tự sửa với 6 lỗi phản hồi"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.474Z",
+      "level": "INFO",
+      "tag": "ROUND 2/3",
+      "message": "Skills dùng: student-data-schema, student-grading-rules | mode=strict"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.475Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • Nhận 6 lỗi từ Harness, thêm 6 chỉ thị sửa"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.475Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • [student-data-schema] Chuẩn hóa 17 bản ghi"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.475Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • [student-grading-rules] Xếp hạng bằng Merge Sort (strict)"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.475Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • repair: REJECT #10 (SV011) vì MARKS_NOT_NUMBER:marks"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.475Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • repair: REJECT #11 (SV012) vì MISSING_MARKS:marks"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.475Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • repair: REJECT #12 (SV013!) vì INVALID_ID:id"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.475Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • repair: REJECT #15 (SV016) vì INVALID_NAME:name"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.475Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • repair: CLAMP #7 (SV008) marks: 11.5 -> 10"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.475Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • repair: REJECT #2 (SV003) vì DUPLICATE_ID:id"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.475Z",
+      "level": "INFO",
+      "tag": "ROUND 2/3",
+      "message": "Agent trả 12 SV hợp lệ, 5 bị loại"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.475Z",
+      "level": "PASS",
+      "tag": "ROUND 2/3",
+      "message": "Hard validation PASS | NON_EMPTY_LIST:✔ CLASS_CAPACITY:✔ SCHEMA_FIELDS:✔ IDENTITY_FIELDS:✔ UNIQUE_ID:✔ MARKS_RANGE:✔ RANKING_VALID:✔ POSITION_ORDER:✔"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.488Z",
+      "level": "PASS",
+      "tag": "PUBLISH",
+      "message": "Đã xuất output\\students.ranked.json, public\\data\\students.json, public\\data\\rules.json, public\\data\\report.json"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.488Z",
+      "level": "INFO",
+      "tag": "SUMMARY",
+      "message": "──────────── BÁO CÁO TỔNG KẾT ────────────"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.488Z",
+      "level": "PASS",
+      "tag": "SUMMARY",
+      "message": "Kết quả: PASS (PASS) sau 2/3 vòng, 16ms"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.488Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Vòng 1: FAIL | mode=strict | SV=17 | loại=0 | lỗi=6 {\"INVALID_NAME\":1,\"INVALID_ID\":1,\"DUPLICATE_ID\":1,\"MARKS_OUT_OF_RANGE\":1,\"MARKS_NOT_NUMBER\":1,\"MISSING_MARKS\":1}"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.488Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Vòng 2: PASS | mode=strict | SV=12 | loại=5 | lỗi=0 "
+    },
+    {
+      "ts": "2026-12-01T08:44:46.488Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Đầu vào 17 → hợp lệ 12, bị loại 5"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.488Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Loại #10 SV011 \"Đỗ Văn Khoa\" — MARKS_NOT_NUMBER:marks"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.488Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Loại #11 SV012 \"Trịnh Văn Long\" — MISSING_MARKS:marks"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.488Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Loại #12 SV013! \"Phan Thị Mai\" — INVALID_ID:id"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.488Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Loại #15 SV016 \"Alert(1)\" — INVALID_NAME:name"
+    },
+    {
+      "ts": "2026-12-01T08:44:46.488Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Loại #2 SV003 \"Lê Hoàng Cường\" — DUPLICATE_ID:id"
+    }
+  ]
+}

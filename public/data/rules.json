@@ -1,0 +1,110 @@
+{
+  "generatedAt": "2026-12-01T08:44:46.477Z",
+  "skills": [
+    {
+      "name": "student-data-schema",
+      "version": "2.0.0",
+      "hash": "5c5bdc0b23"
+    },
+    {
+      "name": "student-grading-rules",
+      "version": "2.0.0",
+      "hash": "579eed5767"
+    }
+  ],
+  "schema": {
+    "fields": [
+      "id",
+      "name",
+      "marks",
+      "ranking",
+      "position"
+    ],
+    "id": {
+      "pattern": "^[A-Z0-9_-]{3,16}$"
+    },
+    "name": {
+      "minLength": 2,
+      "maxLength": 80,
+      "pattern": "^[\\p{L}][\\p{L} .-]*$"
+    },
+    "marks": {
+      "min": 0,
+      "max": 10,
+      "maxDecimals": 2
+    },
+    "defaultClassSize": 30,
+    "repairPolicies": {
+      "DUPLICATE_ID": "keep-last",
+      "MARKS_OUT_OF_RANGE": "clamp",
+      "MARKS_NOT_NUMBER": "reject-record",
+      "MISSING_MARKS": "reject-record",
+      "INVALID_ID": "reject-record",
+      "INVALID_NAME": "reject-record",
+      "MARKS_NOT_ROUNDED": "recompute",
+      "RANKING_MISMATCH": "recompute",
+      "POSITION_ORDER": "recompute",
+      "POSITION_MISMATCH": "recompute",
+      "SCHEMA_FIELD": "recompute",
+      "CAPACITY_EXCEEDED": "truncate",
+      "EMPTY_LIST": "none",
+      "NOT_ARRAY": "none"
+    }
+  },
+  "grading": {
+    "marks": {
+      "min": 0,
+      "max": 10,
+      "decimals": 2,
+      "rounding": "half-up"
+    },
+    "rankingTable": [
+      {
+        "label": "Excellent",
+        "min": 9,
+        "max": 10,
+        "inclusiveMax": true
+      },
+      {
+        "label": "Very Good",
+        "min": 7.5,
+        "max": 9,
+        "inclusiveMax": false
+      },
+      {
+        "label": "Good",
+        "min": 6.5,
+        "max": 7.5,
+        "inclusiveMax": false
+      },
+      {
+        "label": "Medium",
+        "min": 5,
+        "max": 6.5,
+        "inclusiveMax": false
+      },
+      {
+        "label": "Fail",
+        "min": 0,
+        "max": 5,
+        "inclusiveMax": false
+      }
+    ],
+    "ordering": {
+      "order": "marks-desc",
+      "tieMode": "competition",
+      "tieDisplayOrder": "id-asc"
+    },
+    "algorithms": {
+      "sort": [
+        "merge",
+        "quick",
+        "bubble"
+      ],
+      "search": [
+        "linear",
+        "binary"
+      ]
+    }
+  }
+}

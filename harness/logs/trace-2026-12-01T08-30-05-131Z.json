@@ -1,0 +1,493 @@
+{
+  "runId": "2026-12-01T08-30-05-131Z",
+  "summary": {
+    "status": "PASS",
+    "stopReason": "PASS",
+    "source": "demo\\students.sample.json",
+    "roundsUsed": 2,
+    "maxRounds": 3,
+    "maxRetries": 2,
+    "durationMs": 15,
+    "finishedAt": "2026-12-01T08:30:05.149Z",
+    "skills": [
+      {
+        "name": "student-data-schema",
+        "version": "1.0.0",
+        "hash": "d3fd5f7c90"
+      },
+      {
+        "name": "student-grading-rules",
+        "version": "1.0.0",
+        "hash": "8514afa139"
+      }
+    ],
+    "totals": {
+      "input": 17,
+      "students": 12,
+      "rejected": 5
+    },
+    "rejected": [
+      {
+        "sourceIndex": 10,
+        "maSV": "SV011",
+        "hoTen": "Đỗ Văn Khoa",
+        "lop": "KT02",
+        "reason": "SCORE_NOT_NUMBER",
+        "field": "toan"
+      },
+      {
+        "sourceIndex": 11,
+        "maSV": "SV012",
+        "hoTen": "Trịnh Văn Long",
+        "lop": "KT02",
+        "reason": "MISSING_SCORE",
+        "field": "anh"
+      },
+      {
+        "sourceIndex": 12,
+        "maSV": "SV013!",
+        "hoTen": "Phan Thị Mai",
+        "lop": "CNTT01",
+        "reason": "INVALID_ID",
+        "field": "maSV"
+      },
+      {
+        "sourceIndex": 15,
+        "maSV": "SV016",
+        "hoTen": "Alert(1)",
+        "lop": "KT02",
+        "reason": "INVALID_NAME",
+        "field": "hoTen"
+      },
+      {
+        "sourceIndex": 2,
+        "maSV": "SV003",
+        "hoTen": "Lê Hoàng Cường",
+        "lop": "CNTT02",
+        "reason": "DUPLICATE_ID",
+        "field": "maSV"
+      }
+    ],
+    "history": [
+      {
+        "round": 1,
+        "status": "FAIL",
+        "mode": "strict",
+        "skills": [
+          "student-data-schema@1.0.0",
+          "student-grading-rules@1.0.0"
+        ],
+        "students": 17,
+        "rejected": 0,
+        "repairs": [],
+        "checks": [
+          {
+            "name": "NON_EMPTY_LIST",
+            "pass": true
+          },
+          {
+            "name": "SCHEMA_FIELDS",
+            "pass": true
+          },
+          {
+            "name": "IDENTITY_FIELDS",
+            "pass": false
+          },
+          {
+            "name": "UNIQUE_ID",
+            "pass": false
+          },
+          {
+            "name": "SCORE_RANGE",
+            "pass": false
+          },
+          {
+            "name": "GPA_VALID",
+            "pass": true
+          },
+          {
+            "name": "HOCLUC_VALID",
+            "pass": true
+          },
+          {
+            "name": "RANKING",
+            "pass": true,
+            "detail": "bỏ qua vì còn lỗi dữ liệu nền"
+          }
+        ],
+        "errorCount": 6,
+        "errorsByCode": {
+          "INVALID_NAME": 1,
+          "INVALID_ID": 1,
+          "DUPLICATE_ID": 1,
+          "SCORE_OUT_OF_RANGE": 1,
+          "SCORE_NOT_NUMBER": 1,
+          "MISSING_SCORE": 1
+        },
+        "errors": [
+          {
+            "code": "INVALID_NAME",
+            "index": 1,
+            "maSV": "SV016",
+            "field": "hoTen",
+            "message": "hoTen \"Alert(1)\" không hợp lệ/chưa chuẩn hóa",
+            "value": "Alert(1)",
+            "recoverable": true
+          },
+          {
+            "code": "INVALID_ID",
+            "index": 7,
+            "maSV": "SV013!",
+            "field": "maSV",
+            "message": "maSV \"SV013!\" không khớp ^[A-Z0-9]{4,12}$",
+            "value": "SV013!",
+            "recoverable": true
+          },
+          {
+            "code": "DUPLICATE_ID",
+            "index": null,
+            "indexes": [
+              6,
+              8
+            ],
+            "maSV": "SV003",
+            "field": "maSV",
+            "message": "maSV \"SV003\" bị trùng 2 lần",
+            "recoverable": true
+          },
+          {
+            "code": "SCORE_OUT_OF_RANGE",
+            "index": 14,
+            "maSV": "SV008",
+            "field": "toan",
+            "message": "Điểm Toán = 12 ngoài khoảng 0..10",
+            "value": 12,
+            "recoverable": true
+          },
+          {
+            "code": "SCORE_NOT_NUMBER",
+            "index": 15,
+            "maSV": "SV011",
+            "field": "toan",
+            "message": "Điểm Toán = \"abc\" không phải số",
+            "value": "abc",
+            "recoverable": true
+          },
+          {
+            "code": "MISSING_SCORE",
+            "index": 16,
+            "maSV": "SV012",
+            "field": "anh",
+            "message": "Thiếu điểm Anh",
+            "recoverable": true
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "status": "PASS",
+        "mode": "strict",
+        "skills": [
+          "student-data-schema@1.0.0",
+          "student-grading-rules@1.0.0"
+        ],
+        "students": 12,
+        "rejected": 5,
+        "repairs": [
+          "REJECT #10 (SV011) vì SCORE_NOT_NUMBER:toan",
+          "REJECT #11 (SV012) vì MISSING_SCORE:anh",
+          "REJECT #12 (SV013!) vì INVALID_ID:maSV",
+          "REJECT #15 (SV016) vì INVALID_NAME:hoTen",
+          "CLAMP #7 (SV008) toan: 12 -> 10",
+          "REJECT #2 (SV003) vì DUPLICATE_ID:maSV"
+        ],
+        "checks": [
+          {
+            "name": "NON_EMPTY_LIST",
+            "pass": true
+          },
+          {
+            "name": "SCHEMA_FIELDS",
+            "pass": true
+          },
+          {
+            "name": "IDENTITY_FIELDS",
+            "pass": true
+          },
+          {
+            "name": "UNIQUE_ID",
+            "pass": true
+          },
+          {
+            "name": "SCORE_RANGE",
+            "pass": true
+          },
+          {
+            "name": "GPA_VALID",
+            "pass": true
+          },
+          {
+            "name": "HOCLUC_VALID",
+            "pass": true
+          },
+          {
+            "name": "RANKING",
+            "pass": true
+          }
+        ],
+        "errorCount": 0,
+        "errorsByCode": {},
+        "errors": []
+      }
+    ],
+    "outputs": {
+      "ranked": "C:\\Users\\buith\\Documents\\workshop\\output\\students.ranked.json",
+      "publicData": "C:\\Users\\buith\\Documents\\workshop\\public\\data\\students.json",
+      "rules": "C:\\Users\\buith\\Documents\\workshop\\public\\data\\rules.json",
+      "report": "C:\\Users\\buith\\Documents\\workshop\\public\\data\\report.json"
+    },
+    "traceFiles": null
+  },
+  "events": [
+    {
+      "ts": "2026-12-01T08:30:05.139Z",
+      "level": "INFO",
+      "tag": "HARNESS",
+      "message": "Bắt đầu | nguồn=demo\\students.sample.json | bản ghi=17 | MAX_RETRIES=2"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.139Z",
+      "level": "INFO",
+      "tag": "SKILL",
+      "message": "Nạp student-data-schema@1.0.0 (#d3fd5f7c90)"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.139Z",
+      "level": "INFO",
+      "tag": "SKILL",
+      "message": "Nạp student-grading-rules@1.0.0 (#8514afa139)"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.139Z",
+      "level": "INFO",
+      "tag": "ROUND 1/3",
+      "message": "Agent chạy lần đầu"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.142Z",
+      "level": "INFO",
+      "tag": "ROUND 1/3",
+      "message": "Skills dùng: student-data-schema, student-grading-rules | mode=strict"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.142Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • [student-data-schema] Chuẩn hóa 17 bản ghi"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.142Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • [student-grading-rules] Tính GPA/học lực/xếp hạng (strict)"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.142Z",
+      "level": "INFO",
+      "tag": "ROUND 1/3",
+      "message": "Agent trả 17 SV hợp lệ, 0 bị loại"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.148Z",
+      "level": "FAIL",
+      "tag": "ROUND 1/3",
+      "message": "Hard validation FAIL | 6 lỗi {\"INVALID_NAME\":1,\"INVALID_ID\":1,\"DUPLICATE_ID\":1,\"SCORE_OUT_OF_RANGE\":1,\"SCORE_NOT_NUMBER\":1,\"MISSING_SCORE\":1}"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.148Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • NON_EMPTY_LIST:✔ SCHEMA_FIELDS:✔ IDENTITY_FIELDS:✘ UNIQUE_ID:✘ SCORE_RANGE:✘ GPA_VALID:✔ HOCLUC_VALID:✔ RANKING:✔"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.148Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • INVALID_NAME [SV016] hoTen \"Alert(1)\" không hợp lệ/chưa chuẩn hóa"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.148Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • INVALID_ID [SV013!] maSV \"SV013!\" không khớp ^[A-Z0-9]{4,12}$"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.148Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • DUPLICATE_ID [SV003] maSV \"SV003\" bị trùng 2 lần"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.148Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • SCORE_OUT_OF_RANGE [SV008] Điểm Toán = 12 ngoài khoảng 0..10"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.148Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • SCORE_NOT_NUMBER [SV011] Điểm Toán = \"abc\" không phải số"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.148Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • MISSING_SCORE [SV012] Thiếu điểm Anh"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.148Z",
+      "level": "INFO",
+      "tag": "ROUND 2/3",
+      "message": "Agent tự sửa với 6 lỗi phản hồi"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.149Z",
+      "level": "INFO",
+      "tag": "ROUND 2/3",
+      "message": "Skills dùng: student-data-schema, student-grading-rules | mode=strict"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.149Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • Nhận 6 lỗi từ Harness, thêm 6 chỉ thị sửa"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.149Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • [student-data-schema] Chuẩn hóa 17 bản ghi"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.149Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • [student-grading-rules] Tính GPA/học lực/xếp hạng (strict)"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.149Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • repair: REJECT #10 (SV011) vì SCORE_NOT_NUMBER:toan"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.149Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • repair: REJECT #11 (SV012) vì MISSING_SCORE:anh"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.149Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • repair: REJECT #12 (SV013!) vì INVALID_ID:maSV"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.149Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • repair: REJECT #15 (SV016) vì INVALID_NAME:hoTen"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.149Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • repair: CLAMP #7 (SV008) toan: 12 -> 10"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.149Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • repair: REJECT #2 (SV003) vì DUPLICATE_ID:maSV"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.149Z",
+      "level": "INFO",
+      "tag": "ROUND 2/3",
+      "message": "Agent trả 12 SV hợp lệ, 5 bị loại"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.149Z",
+      "level": "PASS",
+      "tag": "ROUND 2/3",
+      "message": "Hard validation PASS | NON_EMPTY_LIST:✔ SCHEMA_FIELDS:✔ IDENTITY_FIELDS:✔ UNIQUE_ID:✔ SCORE_RANGE:✔ GPA_VALID:✔ HOCLUC_VALID:✔ RANKING:✔"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.162Z",
+      "level": "PASS",
+      "tag": "PUBLISH",
+      "message": "Đã xuất output\\students.ranked.json, public\\data\\students.json, public\\data\\rules.json, public\\data\\report.json"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.162Z",
+      "level": "INFO",
+      "tag": "SUMMARY",
+      "message": "──────────── BÁO CÁO TỔNG KẾT ────────────"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.162Z",
+      "level": "PASS",
+      "tag": "SUMMARY",
+      "message": "Kết quả: PASS (PASS) sau 2/3 vòng, 15ms"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.162Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Vòng 1: FAIL | mode=strict | SV=17 | loại=0 | lỗi=6 {\"INVALID_NAME\":1,\"INVALID_ID\":1,\"DUPLICATE_ID\":1,\"SCORE_OUT_OF_RANGE\":1,\"SCORE_NOT_NUMBER\":1,\"MISSING_SCORE\":1}"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.162Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Vòng 2: PASS | mode=strict | SV=12 | loại=5 | lỗi=0 "
+    },
+    {
+      "ts": "2026-12-01T08:30:05.162Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Đầu vào 17 → hợp lệ 12, bị loại 5"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.162Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Loại #10 SV011 \"Đỗ Văn Khoa\" — SCORE_NOT_NUMBER:toan"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.162Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Loại #11 SV012 \"Trịnh Văn Long\" — MISSING_SCORE:anh"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.162Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Loại #12 SV013! \"Phan Thị Mai\" — INVALID_ID:maSV"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.162Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Loại #15 SV016 \"Alert(1)\" — INVALID_NAME:hoTen"
+    },
+    {
+      "ts": "2026-12-01T08:30:05.162Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Loại #2 SV003 \"Lê Hoàng Cường\" — DUPLICATE_ID:maSV"
+    }
+  ]
+}

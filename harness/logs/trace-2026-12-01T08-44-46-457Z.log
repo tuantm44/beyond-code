@@ -1,0 +1,40 @@
+[2026-12-01T08:44:46.464Z] INFO  HARNESS        Bắt đầu | nguồn=demo\students.sample.json | bản ghi=17 | MAX_RETRIES=2
+[2026-12-01T08:44:46.464Z] INFO  SKILL          Nạp student-data-schema@2.0.0 (#5c5bdc0b23)
+[2026-12-01T08:44:46.464Z] INFO  SKILL          Nạp student-grading-rules@2.0.0 (#579eed5767)
+[2026-12-01T08:44:46.464Z] INFO  ROUND 1/3      Agent chạy lần đầu
+[2026-12-01T08:44:46.469Z] INFO  ROUND 1/3      Skills dùng: student-data-schema, student-grading-rules | mode=strict
+[2026-12-01T08:44:46.470Z] DETAIL ROUND 1/3        • [student-data-schema] Chuẩn hóa 17 bản ghi
+[2026-12-01T08:44:46.470Z] DETAIL ROUND 1/3        • [student-grading-rules] Xếp hạng bằng Merge Sort (strict)
+[2026-12-01T08:44:46.470Z] INFO  ROUND 1/3      Agent trả 17 SV hợp lệ, 0 bị loại
+[2026-12-01T08:44:46.474Z] FAIL  ROUND 1/3      Hard validation FAIL | 6 lỗi {"INVALID_NAME":1,"INVALID_ID":1,"DUPLICATE_ID":1,"MARKS_OUT_OF_RANGE":1,"MARKS_NOT_NUMBER":1,"MISSING_MARKS":1}
+[2026-12-01T08:44:46.474Z] DETAIL ROUND 1/3        • NON_EMPTY_LIST:✔ CLASS_CAPACITY:✔ SCHEMA_FIELDS:✔ IDENTITY_FIELDS:✘ UNIQUE_ID:✘ MARKS_RANGE:✘ RANKING_VALID:✔ POSITION_ORDER:✔
+[2026-12-01T08:44:46.474Z] DETAIL ROUND 1/3        • INVALID_NAME [SV016] name "Alert(1)" is invalid or not normalized
+[2026-12-01T08:44:46.474Z] DETAIL ROUND 1/3        • INVALID_ID [SV013!] id "SV013!" does not match ^[A-Z0-9_-]{3,16}$
+[2026-12-01T08:44:46.474Z] DETAIL ROUND 1/3        • DUPLICATE_ID [SV003] id "SV003" is duplicated 2 times
+[2026-12-01T08:44:46.474Z] DETAIL ROUND 1/3        • MARKS_OUT_OF_RANGE [SV008] marks 11.5 is outside [0, 10]
+[2026-12-01T08:44:46.474Z] DETAIL ROUND 1/3        • MARKS_NOT_NUMBER [SV011] marks "abc" is not a valid number
+[2026-12-01T08:44:46.474Z] DETAIL ROUND 1/3        • MISSING_MARKS [SV012] Missing student marks
+[2026-12-01T08:44:46.474Z] INFO  ROUND 2/3      Agent tự sửa với 6 lỗi phản hồi
+[2026-12-01T08:44:46.474Z] INFO  ROUND 2/3      Skills dùng: student-data-schema, student-grading-rules | mode=strict
+[2026-12-01T08:44:46.475Z] DETAIL ROUND 2/3        • Nhận 6 lỗi từ Harness, thêm 6 chỉ thị sửa
+[2026-12-01T08:44:46.475Z] DETAIL ROUND 2/3        • [student-data-schema] Chuẩn hóa 17 bản ghi
+[2026-12-01T08:44:46.475Z] DETAIL ROUND 2/3        • [student-grading-rules] Xếp hạng bằng Merge Sort (strict)
+[2026-12-01T08:44:46.475Z] DETAIL ROUND 2/3        • repair: REJECT #10 (SV011) vì MARKS_NOT_NUMBER:marks
+[2026-12-01T08:44:46.475Z] DETAIL ROUND 2/3        • repair: REJECT #11 (SV012) vì MISSING_MARKS:marks
+[2026-12-01T08:44:46.475Z] DETAIL ROUND 2/3        • repair: REJECT #12 (SV013!) vì INVALID_ID:id
+[2026-12-01T08:44:46.475Z] DETAIL ROUND 2/3        • repair: REJECT #15 (SV016) vì INVALID_NAME:name
+[2026-12-01T08:44:46.475Z] DETAIL ROUND 2/3        • repair: CLAMP #7 (SV008) marks: 11.5 -> 10
+[2026-12-01T08:44:46.475Z] DETAIL ROUND 2/3        • repair: REJECT #2 (SV003) vì DUPLICATE_ID:id
+[2026-12-01T08:44:46.475Z] INFO  ROUND 2/3      Agent trả 12 SV hợp lệ, 5 bị loại
+[2026-12-01T08:44:46.475Z] PASS  ROUND 2/3      Hard validation PASS | NON_EMPTY_LIST:✔ CLASS_CAPACITY:✔ SCHEMA_FIELDS:✔ IDENTITY_FIELDS:✔ UNIQUE_ID:✔ MARKS_RANGE:✔ RANKING_VALID:✔ POSITION_ORDER:✔
+[2026-12-01T08:44:46.488Z] PASS  PUBLISH        Đã xuất output\students.ranked.json, public\data\students.json, public\data\rules.json, public\data\report.json
+[2026-12-01T08:44:46.488Z] INFO  SUMMARY        ──────────── BÁO CÁO TỔNG KẾT ────────────
+[2026-12-01T08:44:46.488Z] PASS  SUMMARY        Kết quả: PASS (PASS) sau 2/3 vòng, 16ms
+[2026-12-01T08:44:46.488Z] DETAIL SUMMARY          • Vòng 1: FAIL | mode=strict | SV=17 | loại=0 | lỗi=6 {"INVALID_NAME":1,"INVALID_ID":1,"DUPLICATE_ID":1,"MARKS_OUT_OF_RANGE":1,"MARKS_NOT_NUMBER":1,"MISSING_MARKS":1}
+[2026-12-01T08:44:46.488Z] DETAIL SUMMARY          • Vòng 2: PASS | mode=strict | SV=12 | loại=5 | lỗi=0 
+[2026-12-01T08:44:46.488Z] DETAIL SUMMARY          • Đầu vào 17 → hợp lệ 12, bị loại 5
+[2026-12-01T08:44:46.488Z] DETAIL SUMMARY          • Loại #10 SV011 "Đỗ Văn Khoa" — MARKS_NOT_NUMBER:marks
+[2026-12-01T08:44:46.488Z] DETAIL SUMMARY          • Loại #11 SV012 "Trịnh Văn Long" — MISSING_MARKS:marks
+[2026-12-01T08:44:46.488Z] DETAIL SUMMARY          • Loại #12 SV013! "Phan Thị Mai" — INVALID_ID:id
+[2026-12-01T08:44:46.488Z] DETAIL SUMMARY          • Loại #15 SV016 "Alert(1)" — INVALID_NAME:name
+[2026-12-01T08:44:46.488Z] DETAIL SUMMARY          • Loại #2 SV003 "Lê Hoàng Cường" — DUPLICATE_ID:id

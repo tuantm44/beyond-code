@@ -1,0 +1,28 @@
+[2026-12-01T08:30:06.438Z] INFO  HARNESS        Bắt đầu | nguồn=demo\students.clean.json | bản ghi=8 | MAX_RETRIES=2
+[2026-12-01T08:30:06.475Z] INFO  SKILL          Nạp student-data-schema@1.0.0 (#d3fd5f7c90)
+[2026-12-01T08:30:06.475Z] INFO  SKILL          Nạp student-grading-rules@1.0.0 (#8514afa139)
+[2026-12-01T08:30:06.475Z] INFO  ROUND 1/3      Agent chạy lần đầu
+[2026-12-01T08:30:06.478Z] INFO  ROUND 1/3      Skills dùng: student-data-schema, student-grading-rules | mode=buggy
+[2026-12-01T08:30:06.479Z] DETAIL ROUND 1/3        • [student-data-schema] Chuẩn hóa 8 bản ghi
+[2026-12-01T08:30:06.479Z] DETAIL ROUND 1/3        • [student-grading-rules] Tính GPA/học lực/xếp hạng (SIMULATED-BUG)
+[2026-12-01T08:30:06.480Z] INFO  ROUND 1/3      Agent trả 8 SV hợp lệ, 0 bị loại
+[2026-12-01T08:30:06.486Z] FAIL  ROUND 1/3      Hard validation FAIL | 6 lỗi {"GPA_NOT_ROUNDED":2,"GPA_MISMATCH":2,"HOCLUC_MISMATCH":1,"RANK_MISMATCH":1}
+[2026-12-01T08:30:06.486Z] DETAIL ROUND 1/3        • NON_EMPTY_LIST:✔ SCHEMA_FIELDS:✔ IDENTITY_FIELDS:✔ UNIQUE_ID:✔ SCORE_RANGE:✔ GPA_VALID:✘ HOCLUC_VALID:✘ RANKING:✘
+[2026-12-01T08:30:06.487Z] DETAIL ROUND 1/3        • GPA_NOT_ROUNDED [SV105] gpa 6.566 chưa làm tròn 2 chữ số
+[2026-12-01T08:30:06.487Z] DETAIL ROUND 1/3        • GPA_MISMATCH [SV105] gpa 6.566 ≠ kỳ vọng 6.57
+[2026-12-01T08:30:06.487Z] DETAIL ROUND 1/3        • GPA_NOT_ROUNDED [SV106] gpa 4.998 chưa làm tròn 2 chữ số
+[2026-12-01T08:30:06.488Z] DETAIL ROUND 1/3        • GPA_MISMATCH [SV106] gpa 4.998 ≠ kỳ vọng 5
+[2026-12-01T08:30:06.488Z] DETAIL ROUND 1/3        • HOCLUC_MISMATCH [SV106] hocLuc "Yếu" ≠ kỳ vọng "Trung bình" (gpa 4.998)
+[2026-12-01T08:30:06.488Z] DETAIL ROUND 1/3        • RANK_MISMATCH [SV103] rank 4 ≠ kỳ vọng 3
+[2026-12-01T08:30:06.488Z] INFO  ROUND 2/3      Agent tự sửa với 6 lỗi phản hồi
+[2026-12-01T08:30:06.490Z] INFO  ROUND 2/3      Skills dùng: student-data-schema, student-grading-rules | mode=strict
+[2026-12-01T08:30:06.490Z] DETAIL ROUND 2/3        • Nhận 6 lỗi từ Harness, thêm 6 chỉ thị sửa
+[2026-12-01T08:30:06.490Z] DETAIL ROUND 2/3        • [student-data-schema] Chuẩn hóa 8 bản ghi
+[2026-12-01T08:30:06.491Z] DETAIL ROUND 2/3        • [student-grading-rules] Tính GPA/học lực/xếp hạng (strict)
+[2026-12-01T08:30:06.491Z] INFO  ROUND 2/3      Agent trả 8 SV hợp lệ, 0 bị loại
+[2026-12-01T08:30:06.492Z] PASS  ROUND 2/3      Hard validation PASS | NON_EMPTY_LIST:✔ SCHEMA_FIELDS:✔ IDENTITY_FIELDS:✔ UNIQUE_ID:✔ SCORE_RANGE:✔ GPA_VALID:✔ HOCLUC_VALID:✔ RANKING:✔
+[2026-12-01T08:30:06.492Z] INFO  SUMMARY        ──────────── BÁO CÁO TỔNG KẾT ────────────
+[2026-12-01T08:30:06.493Z] PASS  SUMMARY        Kết quả: PASS (PASS) sau 2/3 vòng, 58ms
+[2026-12-01T08:30:06.493Z] DETAIL SUMMARY          • Vòng 1: FAIL | mode=buggy | SV=8 | loại=0 | lỗi=6 {"GPA_NOT_ROUNDED":2,"GPA_MISMATCH":2,"HOCLUC_MISMATCH":1,"RANK_MISMATCH":1}
+[2026-12-01T08:30:06.493Z] DETAIL SUMMARY          • Vòng 2: PASS | mode=strict | SV=8 | loại=0 | lỗi=0 
+[2026-12-01T08:30:06.493Z] DETAIL SUMMARY          • Đầu vào 8 → hợp lệ 8, bị loại 0

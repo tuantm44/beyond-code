@@ -1,0 +1,19 @@
+[
+  { "id": "sv001", "name": "  nguyễn   văn an ", "marks": "9,4" },
+  { "id": "SV002", "name": "Trần Thị Bình", "marks": 8.2 },
+  { "id": "SV003", "name": "lê hoàng cường", "marks": 6.8 },
+  { "id": "SV004", "name": "PHẠM MINH DŨNG", "marks": 8.2 },
+  { "id": "SV005", "name": "hoàng thị em", "marks": 5.5 },
+  { "id": "SV006", "name": "Vũ Đức Phúc", "marks": 4.2 },
+  { "id": "SV007", "name": "Đặng Thu Giang", "marks": 9.65 },
+  { "id": "SV008", "name": "Bùi Quang Huy", "marks": 11.5 },
+  { "id": "SV003", "name": "Lê Hoàng Cường", "marks": 7.25 },
+  { "id": "SV010", "name": "Ngô Thị <b>Lan</b>", "marks": 6.5 },
+  { "id": "SV011", "name": "Đỗ Văn Khoa", "marks": "abc" },
+  { "id": "SV012", "name": "Trịnh Văn Long" },
+  { "id": "SV 013!", "name": "Phan Thị Mai", "marks": 7.0 },
+  { "id": "SV014", "name": "mai anh tuấn", "marks": 7.5 },
+  { "id": "SV015", "name": "Lý Thị Oanh", "marks": 4.996 },
+  { "id": "SV016", "name": "<script>alert(1)</script>", "marks": 9.0 },
+  { "id": "SV017", "name": "Châu Ngọc Quỳnh", "marks": 9.0 }
+]

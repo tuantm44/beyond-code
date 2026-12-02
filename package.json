@@ -1,0 +1,18 @@
+{
+  "name": "student-manager-agent-harness",
+  "version": "1.0.0",
+  "description": "Web Quản lý Sinh viên theo kiến trúc Agent / Skill / Harness (Node.js, không phụ thuộc thư viện ngoài)",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "agent": "node harness/run.js --input demo/students.sample.json",
+    "demo:clean": "node harness/run.js --input demo/students.clean.json --no-publish",
+    "demo:bug": "node harness/run.js --input demo/students.clean.json --simulate-bug --no-publish",
+    "demo:maxretry": "node harness/run.js --input demo/students.sample.json --ignore-feedback --no-publish",
+    "demo:empty": "node harness/run.js --input demo/students.empty.json --no-publish",
+    "start": "node server.js",
+    "dev": "node harness/run.js --input demo/students.sample.json && node server.js",
+    "test": "node --test"
+  }
+}

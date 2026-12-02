@@ -1,0 +1,180 @@
+{
+  "status": "PASS",
+  "stopReason": "PASS",
+  "source": "demo\\students.sample.json",
+  "classSize": 30,
+  "roundsUsed": 2,
+  "maxRounds": 3,
+  "maxRetries": 2,
+  "durationMs": 16,
+  "finishedAt": "2026-12-01T08:44:46.475Z",
+  "skills": [
+    {
+      "name": "student-data-schema",
+      "version": "2.0.0",
+      "hash": "5c5bdc0b23"
+    },
+    {
+      "name": "student-grading-rules",
+      "version": "2.0.0",
+      "hash": "579eed5767"
+    }
+  ],
+  "totals": {
+    "input": 17,
+    "students": 12,
+    "rejected": 5
+  },
+  "rejected": [
+    {
+      "sourceIndex": 10,
+      "id": "SV011",
+      "name": "Đỗ Văn Khoa",
+      "reason": "MARKS_NOT_NUMBER",
+      "field": "marks"
+    },
+    {
+      "sourceIndex": 11,
+      "id": "SV012",
+      "name": "Trịnh Văn Long",
+      "reason": "MISSING_MARKS",
+      "field": "marks"
+    },
+    {
+      "sourceIndex": 12,
+      "id": "SV013!",
+      "name": "Phan Thị Mai",
+      "reason": "INVALID_ID",
+      "field": "id"
+    },
+    {
+      "sourceIndex": 15,
+      "id": "SV016",
+      "name": "Alert(1)",
+      "reason": "INVALID_NAME",
+      "field": "name"
+    },
+    {
+      "sourceIndex": 2,
+      "id": "SV003",
+      "name": "Lê Hoàng Cường",
+      "reason": "DUPLICATE_ID",
+      "field": "id"
+    }
+  ],
+  "history": [
+    {
+      "round": 1,
+      "status": "FAIL",
+      "mode": "strict",
+      "skills": [
+        "student-data-schema@2.0.0",
+        "student-grading-rules@2.0.0"
+      ],
+      "students": 17,
+      "rejected": 0,
+      "repairs": [],
+      "checks": [
+        {
+          "name": "NON_EMPTY_LIST",
+          "pass": true
+        },
+        {
+          "name": "CLASS_CAPACITY",
+          "pass": true
+        },
+        {
+          "name": "SCHEMA_FIELDS",
+          "pass": true
+        },
+        {
+          "name": "IDENTITY_FIELDS",
+          "pass": false
+        },
+        {
+          "name": "UNIQUE_ID",
+          "pass": false
+        },
+        {
+          "name": "MARKS_RANGE",
+          "pass": false
+        },
+        {
+          "name": "RANKING_VALID",
+          "pass": true
+        },
+        {
+          "name": "POSITION_ORDER",
+          "pass": true,
+          "detail": "skipped due to base data errors"
+        }
+      ],
+      "errorCount": 6,
+      "errorsByCode": {
+        "INVALID_NAME": 1,
+        "INVALID_ID": 1,
+        "DUPLICATE_ID": 1,
+        "MARKS_OUT_OF_RANGE": 1,
+        "MARKS_NOT_NUMBER": 1,
+        "MISSING_MARKS": 1
+      }
+    },
+    {
+      "round": 2,
+      "status": "PASS",
+      "mode": "strict",
+      "skills": [
+        "student-data-schema@2.0.0",
+        "student-grading-rules@2.0.0"
+      ],
+      "students": 12,
+      "rejected": 5,
+      "repairs": [
+        "REJECT #10 (SV011) vì MARKS_NOT_NUMBER:marks",
+        "REJECT #11 (SV012) vì MISSING_MARKS:marks",
+        "REJECT #12 (SV013!) vì INVALID_ID:id",
+        "REJECT #15 (SV016) vì INVALID_NAME:name",
+        "CLAMP #7 (SV008) marks: 11.5 -> 10",
+        "REJECT #2 (SV003) vì DUPLICATE_ID:id"
+      ],
+      "checks": [
+        {
+          "name": "NON_EMPTY_LIST",
+          "pass": true
+        },
+        {
+          "name": "CLASS_CAPACITY",
+          "pass": true
+        },
+        {
+          "name": "SCHEMA_FIELDS",
+          "pass": true
+        },
+        {
+          "name": "IDENTITY_FIELDS",
+          "pass": true
+        },
+        {
+          "name": "UNIQUE_ID",
+          "pass": true
+        },
+        {
+          "name": "MARKS_RANGE",
+          "pass": true
+        },
+        {
+          "name": "RANKING_VALID",
+          "pass": true
+        },
+        {
+          "name": "POSITION_ORDER",
+          "pass": true
+        }
+      ],
+      "errorCount": 0,
+      "errorsByCode": {}
+    }
+  ],
+  "outputs": null,
+  "traceFiles": null
+}

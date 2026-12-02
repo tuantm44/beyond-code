@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Soft Development ABK · Student Management (ADT &amp; Algorithms)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">🎓</span>
+      <div>
+        <h1>Soft Development ABK — Student Management</h1>
+        <p class="sub">Abstract Data Types (ADT) · Sorting &amp; Searching Algorithms · Agent / Skill / Harness</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span id="dirtyBadge" class="badge-dirty hidden">● Unsaved</span>
+      <button id="btnSave" class="btn primary">💾 Save &amp; Verify</button>
+      <button id="btnAdd" class="btn accent">＋ Add Student</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Class Capacity Management -->
+    <section class="card capacity-bar">
+      <div class="cap-left">
+        <label class="cap-label" for="classSizeInput">
+          <strong>Number of students in class:</strong>
+        </label>
+        <input id="classSizeInput" type="number" min="1" max="5000" step="1" class="cap-input" />
+        <button id="btnSetCapacity" class="btn ghost">Apply Size</button>
+        <span id="capStatus" class="cap-status"></span>
+      </div>
+      <div class="cap-meter-wrap">
+        <div class="cap-meter"><div id="capFill" class="cap-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- Summary & Ranking Filter Cards -->
+    <section class="stats" id="stats"></section>
+
+    <!-- Main Student Table + Algorithm Controls -->
+    <section class="card">
+      <div class="toolbar">
+        <div class="search">
+          <span>🔍</span>
+          <input id="search" type="search" placeholder="Search student (ID or Name for Linear; exact ID for Binary)..." autocomplete="off" />
+        </div>
+        <select id="searchAlgo" aria-label="Search algorithm" title="Search Algorithm">
+          <option value="linear">Search: Linear O(n)</option>
+          <option value="binary">Search: Binary O(log n) [ID]</option>
+        </select>
+        <select id="filterRanking" aria-label="Filter by student ranking">
+          <option value="">All Rankings</option>
+        </select>
+      </div>
+
+      <div class="toolbar toolbar-sub">
+        <label class="inline-ctrl">
+          <span>Sort Algorithm:</span>
+          <select id="sortAlgo">
+            <option value="merge">Merge Sort — O(n log n) [Primary]</option>
+            <option value="quick">Quick Sort — O(n log n) [Alternative]</option>
+            <option value="bubble">Bubble Sort — O(n²) [Basic]</option>
+          </select>
+        </label>
+        <label class="inline-ctrl">
+          <span>Sort By:</span>
+          <select id="sortBy">
+            <option value="marks">Marks</option>
+            <option value="id">Student ID</option>
+            <option value="name">Full Name</option>
+          </select>
+        </label>
+        <label class="inline-ctrl">
+          <span>Order:</span>
+          <select id="sortOrder">
+            <option value="desc">Descending</option>
+            <option value="asc">Ascending</option>
+          </select>
+        </label>
+        <div class="spacer"></div>
+        <button id="btnExport" class="btn ghost" title="Download ranked JSON">⬇ Export JSON</button>
+        <button id="btnReset" class="btn ghost" title="Re-run Harness on demo/students.sample.json">↺ Sample Data</button>
+      </div>
+
+      <!-- Live Algorithm Telemetry -->
+      <div id="algoTelemetry" class="telemetry"></div>
+
+      <div class="table-wrap">
+        <table id="table">
+          <thead>
+            <tr>
+              <th class="num">Pos</th>
+              <th>Student ID</th>
+              <th>Student's Full Name</th>
+              <th class="num">Marks</th>
+              <th>Student Ranking</th>
+              <th class="num">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+        <div id="empty" class="empty hidden">No students match the current search/filter.</div>
+      </div>
+      <p class="hint" id="rulesHint"></p>
+    </section>
+
+    <!-- Algorithm Evaluation & Alternative Comparison -->
+    <section class="card" id="evalCard">
+      <div class="report-head">
+        <div>
+          <h2>📊 Algorithm Evaluation &amp; Alternative Comparison</h2>
+          <p class="sub-dark">Empirical comparison: Bubble Sort O(n²) vs Merge Sort O(n log n) vs Quick Sort O(n log n), and Linear Search O(n) vs Binary Search O(log n).</p>
+        </div>
+        <button id="btnBenchmark" class="btn primary">▶ Run Benchmark (N = 100..2000)</button>
+      </div>
+      <div id="benchmarkOutput" class="benchmark-output">
+        <p class="kv">Click <strong>Run Benchmark</strong> to measure comparisons, swaps/writes, and runtime across dataset sizes N = 100, 500, 1000, 2000.</p>
+      </div>
+    </section>
+
+    <!-- Harness Verification Report -->
+    <section class="card" id="reportCard">
+      <div class="report-head">
+        <h2>🛡️ Latest Harness Verification Report</h2>
+        <span id="reportStatus" class="pill">—</span>
+      </div>
+      <div id="report" class="report">No report yet.</div>
+    </section>
+  </main>
+
+  <!-- Add / Edit Student Modal -->
+  <dialog id="modal">
+    <form id="form" method="dialog" novalidate>
+      <h2 id="modalTitle">Add Student</h2>
+      <div class="grid2">
+        <label>Student ID <input name="id" required maxlength="20" placeholder="SV001" /></label>
+        <label>Marks (0.0 – 10.0) <input name="marks" type="number" min="0" max="10" step="0.01" required placeholder="8.5" inputmode="decimal" /></label>
+      </div>
+      <label>Student's Full Name <input name="name" required maxlength="100" placeholder="Nguyễn Văn An" /></label>
+      <div class="preview" id="preview"></div>
+      <ul class="form-errors" id="formErrors"></ul>
+      <div class="modal-actions">
+        <button type="button" class="btn ghost" id="btnCancel">Cancel</button>
+        <button type="submit" class="btn primary" id="btnSubmit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm">
+    <p id="confirmText"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="confirmNo">Cancel</button>
+      <button class="btn danger" id="confirmYes">Delete</button>
+    </div>
+  </dialog>
+
+  <div id="toasts" class="toasts"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

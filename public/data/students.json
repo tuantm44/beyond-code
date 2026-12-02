@@ -1,0 +1,144 @@
+{
+  "meta": {
+    "generatedAt": "2026-12-01T08:44:46.477Z",
+    "generator": "StudentAgent (Soft Development ABK)",
+    "skills": [
+      {
+        "name": "student-data-schema",
+        "version": "2.0.0",
+        "hash": "5c5bdc0b23"
+      },
+      {
+        "name": "student-grading-rules",
+        "version": "2.0.0",
+        "hash": "579eed5767"
+      }
+    ],
+    "classSize": 30,
+    "count": 12,
+    "rejectedCount": 5
+  },
+  "students": [
+    {
+      "id": "SV008",
+      "name": "Bùi Quang Huy",
+      "marks": 10,
+      "ranking": "Excellent",
+      "position": 1
+    },
+    {
+      "id": "SV007",
+      "name": "Đặng Thu Giang",
+      "marks": 9.65,
+      "ranking": "Excellent",
+      "position": 2
+    },
+    {
+      "id": "SV001",
+      "name": "Nguyễn Văn An",
+      "marks": 9.4,
+      "ranking": "Excellent",
+      "position": 3
+    },
+    {
+      "id": "SV017",
+      "name": "Châu Ngọc Quỳnh",
+      "marks": 9,
+      "ranking": "Excellent",
+      "position": 4
+    },
+    {
+      "id": "SV002",
+      "name": "Trần Thị Bình",
+      "marks": 8.2,
+      "ranking": "Very Good",
+      "position": 5
+    },
+    {
+      "id": "SV004",
+      "name": "Phạm Minh Dũng",
+      "marks": 8.2,
+      "ranking": "Very Good",
+      "position": 5
+    },
+    {
+      "id": "SV014",
+      "name": "Mai Anh Tuấn",
+      "marks": 7.5,
+      "ranking": "Very Good",
+      "position": 7
+    },
+    {
+      "id": "SV003",
+      "name": "Lê Hoàng Cường",
+      "marks": 7.25,
+      "ranking": "Good",
+      "position": 8
+    },
+    {
+      "id": "SV010",
+      "name": "Ngô Thị Lan",
+      "marks": 6.5,
+      "ranking": "Good",
+      "position": 9
+    },
+    {
+      "id": "SV005",
+      "name": "Hoàng Thị Em",
+      "marks": 5.5,
+      "ranking": "Medium",
+      "position": 10
+    },
+    {
+      "id": "SV015",
+      "name": "Lý Thị Oanh",
+      "marks": 5,
+      "ranking": "Medium",
+      "position": 11
+    },
+    {
+      "id": "SV006",
+      "name": "Vũ Đức Phúc",
+      "marks": 4.2,
+      "ranking": "Fail",
+      "position": 12
+    }
+  ],
+  "rejected": [
+    {
+      "sourceIndex": 10,
+      "id": "SV011",
+      "name": "Đỗ Văn Khoa",
+      "reason": "MARKS_NOT_NUMBER",
+      "field": "marks"
+    },
+    {
+      "sourceIndex": 11,
+      "id": "SV012",
+      "name": "Trịnh Văn Long",
+      "reason": "MISSING_MARKS",
+      "field": "marks"
+    },
+    {
+      "sourceIndex": 12,
+      "id": "SV013!",
+      "name": "Phan Thị Mai",
+      "reason": "INVALID_ID",
+      "field": "id"
+    },
+    {
+      "sourceIndex": 15,
+      "id": "SV016",
+      "name": "Alert(1)",
+      "reason": "INVALID_NAME",
+      "field": "name"
+    },
+    {
+      "sourceIndex": 2,
+      "id": "SV003",
+      "name": "Lê Hoàng Cường",
+      "reason": "DUPLICATE_ID",
+      "field": "id"
+    }
+  ]
+}

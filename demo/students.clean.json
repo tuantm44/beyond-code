@@ -1,0 +1,10 @@
+[
+  { "id": "SV101", "name": "Nguyễn Hải Đăng", "marks": 9.5 },
+  { "id": "SV102", "name": "Trần Bảo Ngọc", "marks": 8.4 },
+  { "id": "SV103", "name": "Lê Thành Nam", "marks": 8.4 },
+  { "id": "SV104", "name": "Phạm Thu Hà", "marks": 7.5 },
+  { "id": "SV105", "name": "Hoàng Gia Bảo", "marks": 7.0 },
+  { "id": "SV106", "name": "Vũ Minh Khôi", "marks": 6.5 },
+  { "id": "SV107", "name": "Đinh Thảo Vy", "marks": 5.8 },
+  { "id": "SV108", "name": "Bùi Đức Anh", "marks": 4.3 }
+]

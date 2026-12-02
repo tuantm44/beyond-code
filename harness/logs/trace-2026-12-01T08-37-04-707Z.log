@@ -1,0 +1,14 @@
+[2026-12-01T08:37:04.709Z] INFO  HARNESS        Bắt đầu | nguồn=web-ui | bản ghi=13 | MAX_RETRIES=2
+[2026-12-01T08:37:04.710Z] INFO  SKILL          Nạp student-data-schema@1.0.0 (#d3fd5f7c90)
+[2026-12-01T08:37:04.710Z] INFO  SKILL          Nạp student-grading-rules@1.0.0 (#8514afa139)
+[2026-12-01T08:37:04.710Z] INFO  ROUND 1/3      Agent chạy lần đầu
+[2026-12-01T08:37:04.712Z] INFO  ROUND 1/3      Skills dùng: student-data-schema, student-grading-rules | mode=strict
+[2026-12-01T08:37:04.712Z] DETAIL ROUND 1/3        • [student-data-schema] Chuẩn hóa 13 bản ghi
+[2026-12-01T08:37:04.712Z] DETAIL ROUND 1/3        • [student-grading-rules] Tính GPA/học lực/xếp hạng (strict)
+[2026-12-01T08:37:04.712Z] INFO  ROUND 1/3      Agent trả 13 SV hợp lệ, 0 bị loại
+[2026-12-01T08:37:04.715Z] PASS  ROUND 1/3      Hard validation PASS | NON_EMPTY_LIST:✔ SCHEMA_FIELDS:✔ IDENTITY_FIELDS:✔ UNIQUE_ID:✔ SCORE_RANGE:✔ GPA_VALID:✔ HOCLUC_VALID:✔ RANKING:✔
+[2026-12-01T08:37:04.721Z] PASS  PUBLISH        Đã xuất output\students.ranked.json, public\data\students.json, public\data\rules.json, public\data\report.json
+[2026-12-01T08:37:04.721Z] INFO  SUMMARY        ──────────── BÁO CÁO TỔNG KẾT ────────────
+[2026-12-01T08:37:04.721Z] PASS  SUMMARY        Kết quả: PASS (PASS) sau 1/3 vòng, 8ms
+[2026-12-01T08:37:04.721Z] DETAIL SUMMARY          • Vòng 1: PASS | mode=strict | SV=13 | loại=0 | lỗi=0 
+[2026-12-01T08:37:04.721Z] DETAIL SUMMARY          • Đầu vào 13 → hợp lệ 13, bị loại 0

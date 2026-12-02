@@ -1,0 +1,363 @@
+{
+  "runId": "2026-12-01T08-30-06-432Z",
+  "summary": {
+    "status": "PASS",
+    "stopReason": "PASS",
+    "source": "demo\\students.clean.json",
+    "roundsUsed": 2,
+    "maxRounds": 3,
+    "maxRetries": 2,
+    "durationMs": 58,
+    "finishedAt": "2026-12-01T08:30:06.492Z",
+    "skills": [
+      {
+        "name": "student-data-schema",
+        "version": "1.0.0",
+        "hash": "d3fd5f7c90"
+      },
+      {
+        "name": "student-grading-rules",
+        "version": "1.0.0",
+        "hash": "8514afa139"
+      }
+    ],
+    "totals": {
+      "input": 8,
+      "students": 8,
+      "rejected": 0
+    },
+    "rejected": [],
+    "history": [
+      {
+        "round": 1,
+        "status": "FAIL",
+        "mode": "buggy",
+        "skills": [
+          "student-data-schema@1.0.0",
+          "student-grading-rules@1.0.0"
+        ],
+        "students": 8,
+        "rejected": 0,
+        "repairs": [],
+        "checks": [
+          {
+            "name": "NON_EMPTY_LIST",
+            "pass": true
+          },
+          {
+            "name": "SCHEMA_FIELDS",
+            "pass": true
+          },
+          {
+            "name": "IDENTITY_FIELDS",
+            "pass": true
+          },
+          {
+            "name": "UNIQUE_ID",
+            "pass": true
+          },
+          {
+            "name": "SCORE_RANGE",
+            "pass": true
+          },
+          {
+            "name": "GPA_VALID",
+            "pass": false
+          },
+          {
+            "name": "HOCLUC_VALID",
+            "pass": false
+          },
+          {
+            "name": "RANKING",
+            "pass": false
+          }
+        ],
+        "errorCount": 6,
+        "errorsByCode": {
+          "GPA_NOT_ROUNDED": 2,
+          "GPA_MISMATCH": 2,
+          "HOCLUC_MISMATCH": 1,
+          "RANK_MISMATCH": 1
+        },
+        "errors": [
+          {
+            "code": "GPA_NOT_ROUNDED",
+            "index": 5,
+            "maSV": "SV105",
+            "field": "gpa",
+            "message": "gpa 6.566 chưa làm tròn 2 chữ số",
+            "value": 6.566,
+            "recoverable": true
+          },
+          {
+            "code": "GPA_MISMATCH",
+            "index": 5,
+            "maSV": "SV105",
+            "field": "gpa",
+            "message": "gpa 6.566 ≠ kỳ vọng 6.57",
+            "value": 6.566,
+            "recoverable": true
+          },
+          {
+            "code": "GPA_NOT_ROUNDED",
+            "index": 6,
+            "maSV": "SV106",
+            "field": "gpa",
+            "message": "gpa 4.998 chưa làm tròn 2 chữ số",
+            "value": 4.998,
+            "recoverable": true
+          },
+          {
+            "code": "GPA_MISMATCH",
+            "index": 6,
+            "maSV": "SV106",
+            "field": "gpa",
+            "message": "gpa 4.998 ≠ kỳ vọng 5",
+            "value": 4.998,
+            "recoverable": true
+          },
+          {
+            "code": "HOCLUC_MISMATCH",
+            "index": 6,
+            "maSV": "SV106",
+            "field": "hocLuc",
+            "message": "hocLuc \"Yếu\" ≠ kỳ vọng \"Trung bình\" (gpa 4.998)",
+            "value": "Yếu",
+            "recoverable": true
+          },
+          {
+            "code": "RANK_MISMATCH",
+            "index": 3,
+            "maSV": "SV103",
+            "field": "rank",
+            "message": "rank 4 ≠ kỳ vọng 3",
+            "value": 4,
+            "recoverable": true
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "status": "PASS",
+        "mode": "strict",
+        "skills": [
+          "student-data-schema@1.0.0",
+          "student-grading-rules@1.0.0"
+        ],
+        "students": 8,
+        "rejected": 0,
+        "repairs": [],
+        "checks": [
+          {
+            "name": "NON_EMPTY_LIST",
+            "pass": true
+          },
+          {
+            "name": "SCHEMA_FIELDS",
+            "pass": true
+          },
+          {
+            "name": "IDENTITY_FIELDS",
+            "pass": true
+          },
+          {
+            "name": "UNIQUE_ID",
+            "pass": true
+          },
+          {
+            "name": "SCORE_RANGE",
+            "pass": true
+          },
+          {
+            "name": "GPA_VALID",
+            "pass": true
+          },
+          {
+            "name": "HOCLUC_VALID",
+            "pass": true
+          },
+          {
+            "name": "RANKING",
+            "pass": true
+          }
+        ],
+        "errorCount": 0,
+        "errorsByCode": {},
+        "errors": []
+      }
+    ],
+    "outputs": null,
+    "traceFiles": null
+  },
+  "events": [
+    {
+      "ts": "2026-12-01T08:30:06.438Z",
+      "level": "INFO",
+      "tag": "HARNESS",
+      "message": "Bắt đầu | nguồn=demo\\students.clean.json | bản ghi=8 | MAX_RETRIES=2"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.475Z",
+      "level": "INFO",
+      "tag": "SKILL",
+      "message": "Nạp student-data-schema@1.0.0 (#d3fd5f7c90)"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.475Z",
+      "level": "INFO",
+      "tag": "SKILL",
+      "message": "Nạp student-grading-rules@1.0.0 (#8514afa139)"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.475Z",
+      "level": "INFO",
+      "tag": "ROUND 1/3",
+      "message": "Agent chạy lần đầu"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.478Z",
+      "level": "INFO",
+      "tag": "ROUND 1/3",
+      "message": "Skills dùng: student-data-schema, student-grading-rules | mode=buggy"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.479Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • [student-data-schema] Chuẩn hóa 8 bản ghi"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.479Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • [student-grading-rules] Tính GPA/học lực/xếp hạng (SIMULATED-BUG)"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.480Z",
+      "level": "INFO",
+      "tag": "ROUND 1/3",
+      "message": "Agent trả 8 SV hợp lệ, 0 bị loại"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.486Z",
+      "level": "FAIL",
+      "tag": "ROUND 1/3",
+      "message": "Hard validation FAIL | 6 lỗi {\"GPA_NOT_ROUNDED\":2,\"GPA_MISMATCH\":2,\"HOCLUC_MISMATCH\":1,\"RANK_MISMATCH\":1}"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.486Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • NON_EMPTY_LIST:✔ SCHEMA_FIELDS:✔ IDENTITY_FIELDS:✔ UNIQUE_ID:✔ SCORE_RANGE:✔ GPA_VALID:✘ HOCLUC_VALID:✘ RANKING:✘"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.487Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • GPA_NOT_ROUNDED [SV105] gpa 6.566 chưa làm tròn 2 chữ số"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.487Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • GPA_MISMATCH [SV105] gpa 6.566 ≠ kỳ vọng 6.57"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.487Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • GPA_NOT_ROUNDED [SV106] gpa 4.998 chưa làm tròn 2 chữ số"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.488Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • GPA_MISMATCH [SV106] gpa 4.998 ≠ kỳ vọng 5"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.488Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • HOCLUC_MISMATCH [SV106] hocLuc \"Yếu\" ≠ kỳ vọng \"Trung bình\" (gpa 4.998)"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.488Z",
+      "level": "DETAIL",
+      "tag": "ROUND 1/3",
+      "message": "  • RANK_MISMATCH [SV103] rank 4 ≠ kỳ vọng 3"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.488Z",
+      "level": "INFO",
+      "tag": "ROUND 2/3",
+      "message": "Agent tự sửa với 6 lỗi phản hồi"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.490Z",
+      "level": "INFO",
+      "tag": "ROUND 2/3",
+      "message": "Skills dùng: student-data-schema, student-grading-rules | mode=strict"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.490Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • Nhận 6 lỗi từ Harness, thêm 6 chỉ thị sửa"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.490Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • [student-data-schema] Chuẩn hóa 8 bản ghi"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.491Z",
+      "level": "DETAIL",
+      "tag": "ROUND 2/3",
+      "message": "  • [student-grading-rules] Tính GPA/học lực/xếp hạng (strict)"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.491Z",
+      "level": "INFO",
+      "tag": "ROUND 2/3",
+      "message": "Agent trả 8 SV hợp lệ, 0 bị loại"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.492Z",
+      "level": "PASS",
+      "tag": "ROUND 2/3",
+      "message": "Hard validation PASS | NON_EMPTY_LIST:✔ SCHEMA_FIELDS:✔ IDENTITY_FIELDS:✔ UNIQUE_ID:✔ SCORE_RANGE:✔ GPA_VALID:✔ HOCLUC_VALID:✔ RANKING:✔"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.492Z",
+      "level": "INFO",
+      "tag": "SUMMARY",
+      "message": "──────────── BÁO CÁO TỔNG KẾT ────────────"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.493Z",
+      "level": "PASS",
+      "tag": "SUMMARY",
+      "message": "Kết quả: PASS (PASS) sau 2/3 vòng, 58ms"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.493Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Vòng 1: FAIL | mode=buggy | SV=8 | loại=0 | lỗi=6 {\"GPA_NOT_ROUNDED\":2,\"GPA_MISMATCH\":2,\"HOCLUC_MISMATCH\":1,\"RANK_MISMATCH\":1}"
+    },
+    {
+      "ts": "2026-12-01T08:30:06.493Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Vòng 2: PASS | mode=strict | SV=8 | loại=0 | lỗi=0 "
+    },
+    {
+      "ts": "2026-12-01T08:30:06.493Z",
+      "level": "DETAIL",
+      "tag": "SUMMARY",
+      "message": "  • Đầu vào 8 → hợp lệ 8, bị loại 0"
+    }
+  ]
+}
